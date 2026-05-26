@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseFlow | B2B SaaS Customer Engagement Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>S
+
+  <div class="app-container">
+
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="brand-section">
+        <div class="brand-logo">
+          <!-- Custom Vector Wave Logo -->
+          <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15.5h-2v-2h2v2zm0-4h-2V7h2v6.5z"
+              style="display:none;" />
+            <!-- Wave paths -->
+            <path d="M4 14.5c2.5-3 5.5-3 8 0s5.5 3 8 0" stroke="white" stroke-width="2.5" stroke-linecap="round"
+              fill="none" />
+            <path d="M4 9.5c2.5-3 5.5-3 8 0s5.5 3 8 0" stroke="white" stroke-width="2.5" stroke-linecap="round"
+              opacity="0.6" fill="none" />
+          </svg>
+        </div>
+        <span class="brand-name">PulseFlow</span>
+      </div>
+
+      <nav class="nav-links">
+        <li class="nav-item active">
+          <a href="#" id="nav-dashboard">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <rect x="3" y="3" width="7" height="9" rx="1" />
+              <rect x="14" y="3" width="7" height="5" rx="1" />
+              <rect x="14" y="12" width="7" height="9" rx="1" />
+              <rect x="3" y="16" width="7" height="5" rx="1" />
+            </svg>
+            <span>Dashboard</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" id="nav-customers">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+            </svg>
+            <span>Customers</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" id="nav-journeys">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+            </svg>
+            <span>User Journeys</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" id="nav-comms">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+              <polyline points="22,6 12,13 2,6" />
+            </svg>
+            <span>Communication</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a href="#" id="nav-support">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+              <line x1="12" y1="17" x2="12.01" y2="17" />
+            </svg>
+            <span>Support Logs</span>
+          </a>
+        </li>
+      </nav>
+
+      <div class="sidebar-footer">
+        <p>PulseFlow CS Portal</p>
+        <p style="margin-top:0.2rem; font-size:0.7rem;">v1.4.2</p>
+      </div>
+    </aside>
+
+    <!-- Main Panel -->
+    <main class="main-content">
+
+      <!-- Top Title and Filter Row -->
+      <section class="header-section">
+        <div class="page-title">
+          <h1>Customer Success Dashboard</h1>
+          <p>AI workflow automation suite engagement and retention intelligence</p>
+        </div>
+
+        <!-- Global Interactive Filters -->
+        <div class="filter-bar">
+          <div class="filter-group">
+            <span class="filter-label">Segment</span>
+            <select id="segment-filter" class="filter-select">
+              <option value="all">All Segments</option>
+              <option value="Enterprise">Enterprise</option>
+              <option value="Mid-Market">Mid-Market</option>
+              <option value="SMB">SMB</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Cohort</span>
+            <select id="cohort-filter" class="filter-select">
+              <option value="all">All Cohorts</option>
+              <option value="Q1-2026">Q1 2026</option>
+              <option value="Q2-2026">Q2 2026</option>
+              <option value="Q3-2025">Q3 2025</option>
+              <option value="Q4-2025">Q4 2025</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <span class="filter-label">Timeframe</span>
+            <select id="timeframe-filter" class="filter-select">
+              <option value="30">Last 30 Days</option>
+              <option value="7">Last 7 Days</option>
+              <option value="90">Last 90 Days</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- KPI Metric Highlight Cards -->
+      <section class="kpi-grid">
+        <!-- KPI 1: DAU/MAU -->
+        <div class="kpi-card" style="--card-glow-color: var(--primary); --kpi-glow-color: var(--primary-glow);">
+          <div class="kpi-header">
+            <span class="kpi-title">Stickiness (DAU/MAU)</span>
+            <div class="kpi-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18" />
+                <polyline points="17 6 23 6 23 12" />
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpi-dau-mau">--%</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend up" id="kpi-dau-mau-trend">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+              <span class="trend-val">--%</span>
+            </span>
+            <span class="kpi-label">vs last month</span>
+          </div>
+        </div>
+
+        <!-- KPI 2: Session Duration -->
+        <div class="kpi-card" style="--card-glow-color: var(--secondary); --kpi-glow-color: var(--secondary-glow);">
+          <div class="kpi-header">
+            <span class="kpi-title">Avg Session Duration</span>
+            <div class="kpi-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpi-session">--m</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend up" id="kpi-session-trend">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+              <span class="trend-val">--%</span>
+            </span>
+            <span class="kpi-label">vs target</span>
+          </div>
+        </div>
+
+        <!-- KPI 3: Activation Rate -->
+        <div class="kpi-card" style="--card-glow-color: var(--success); --kpi-glow-color: var(--success-glow);">
+          <div class="kpi-header">
+            <span class="kpi-title">Activation Rate</span>
+            <div class="kpi-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <polygon
+                  points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpi-activation">--%</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend up" id="kpi-activation-trend">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+                <polyline points="18 15 12 9 6 15" />
+              </svg>
+              <span class="trend-val">--%</span>
+            </span>
+            <span class="kpi-label">onboarded</span>
+          </div>
+        </div>
+
+        <!-- KPI 4: Average Health -->
+        <div class="kpi-card" style="--card-glow-color: var(--info); --kpi-glow-color: var(--info-glow);">
+          <div class="kpi-header">
+            <span class="kpi-title">Avg Health Score</span>
+            <div class="kpi-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+              </svg>
+            </div>
+          </div>
+          <div class="kpi-value" id="kpi-health">--/100</div>
+          <div class="kpi-footer">
+            <span class="kpi-trend down" id="kpi-health-trend">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor">
+                <polyline points="6 9 12 15 18 9" />
+              </svg>
+              <span class="trend-val">--%</span>
+            </span>
+            <span class="kpi-label">high risk flags</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Chart Dashboard Visual Grid -->
+      <section class="chart-grid">
+        <!-- 1. Stickiness Trend Line Chart -->
+        <div class="chart-card col-8">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-card-title">Engagement Stickiness Trends</h3>
+              <p class="chart-card-subtitle">Daily Active Users / Monthly Active Users Ratio trendline</p>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="dauMauChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 2. Customer Activation Funnel -->
+        <div class="chart-card col-4">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-card-title">Journey Milestones Funnel</h3>
+              <p class="chart-card-subtitle">% of accounts completing key product stages</p>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="milestoneFunnelChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 3. Feature Adoption Radar -->
+        <div class="chart-card col-4">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-card-title">Feature Adoption Matrix</h3>
+              <p class="chart-card-subtitle">Engagement rate by modules within PulseFlow</p>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="featureAdoptionChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 4. Communication Effectiveness Grouped Bar -->
+        <div class="chart-card col-4">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-card-title">Communication Effectiveness</h3>
+              <p class="chart-card-subtitle">Comparing Email Open Rates vs In-App Click-Through Rates</p>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="commsChart"></canvas>
+          </div>
+        </div>
+
+        <!-- 5. Support Ticket Trends Area Chart -->
+        <div class="chart-card col-4">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-card-title">Support Ticket Dynamics</h3>
+              <p class="chart-card-subtitle">Weekly open vs resolved tickets volume</p>
+            </div>
+          </div>
+          <div class="chart-wrapper">
+            <canvas id="ticketsChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- Detailed Accounts and Simulator Panel Grid -->
+      <section class="details-row">
+
+        <!-- Left: At-Risk Client accounts list -->
+        <div class="details-card">
+          <div class="chart-card-header" style="margin-bottom: 0.5rem;">
+            <div>
+              <h3 class="chart-card-title">At-Risk Accounts & Retention Signals</h3>
+              <p class="chart-card-subtitle">Customer accounts sorted by lowest engagement health score</p>
+            </div>
+          </div>
+
+          <div class="search-wrapper">
+            <svg class="search-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="text" id="customer-search" class="search-input"
+              placeholder="Search account by name, segment, or health...">
+          </div>
+
+          <div class="table-container">
+            <table class="custom-table" id="at-risk-table">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Segment</th>
+                  <th>Cohort</th>
+                  <th>DAU/MAU</th>
+                  <th>Tickets</th>
+                  <th>Health</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="at-risk-tbody">
+                <!-- Javascript populated -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Right: Simulator control Panel -->
+        <div class="details-card">
+          <div class="chart-card-header">
+            <div>
+              <h3 class="chart-card-title">Live Engagement Simulator</h3>
+              <p class="chart-card-subtitle">Inject live telemetry events to test health triggers</p>
+            </div>
+          </div>
+
+          <div class="simulator-panel">
+            <div class="simulator-field">
+              <label for="sim-customer">Select Target Customer</label>
+              <select id="sim-customer" class="simulator-select">
+                <!-- Javascript populated -->
+              </select>
+            </div>
+
+            <div class="simulator-field" style="margin-top: 0.25rem;">
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Simulate Platform
+                Events:</span>
+            </div>
+
+            <div class="sim-buttons-grid">
+              <button class="btn btn-success" id="sim-login-btn"
+                title="Logs the user in, increasing session counts and stickiness">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4" />
+                  <polyline points="10 17 15 12 10 7" />
+                  <line x1="15" y1="12" x2="3" y2="12" />
+                </svg>
+                Log In
+              </button>
+
+              <button class="btn btn-primary" id="sim-flow-btn"
+                title="Simulates configuring a new automation integration. Boosts milestone progression">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                  <polygon points="12 11 12 17 17 14" />
+                </svg>
+                Build Flow
+              </button>
+
+              <button class="btn btn-danger" id="sim-ticket-btn"
+                title="Creates a new open support ticket, which reduces immediate health score">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                  <line x1="12" y1="9" x2="12" y2="13" />
+                  <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                File Ticket
+              </button>
+
+              <button class="btn btn-success" id="sim-resolve-btn"
+                title="Resolves an existing support ticket, recovering client health score">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+                Resolve Tkt
+              </button>
+            </div>
+
+            <div class="simulator-field" style="margin-top: 0.5rem;">
+              <span style="font-size: 0.8rem; font-weight: 600; color: var(--text-muted);">Simulate
+                Communications:</span>
+            </div>
+
+            <div class="sim-buttons-grid" style="grid-template-columns: 1fr;">
+              <button class="btn btn-warning" id="sim-email-btn"
+                title="Simulates a user clicking on an email campaign or resolving an in-app prompt">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+                  <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                  <polyline points="22,6 12,13 2,6" />
+                </svg>
+                Click In-App Announcement
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Dynamic Slide-out Customer Detail Drawer -->
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer" id="customer-drawer">
+      <div class="drawer-header">
+        <div class="drawer-title-group">
+          <h2 id="drawer-company-name">--</h2>
+          <p id="drawer-company-domain">--</p>
+        </div>
+        <button class="close-btn" id="drawer-close" aria-label="Close details">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Individual Client Metrics & Stats -->
+      <div class="drawer-section">
+        <div class="drawer-section-title">Account Profile & Signals</div>
+        <div class="profile-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label">Segment</span>
+            <span class="meta-value" id="drawer-segment">--</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Cohort</span>
+            <span class="meta-value" id="drawer-cohort">--</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Time-to-Value</span>
+            <span class="meta-value" id="drawer-ttv">-- days</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Health Score</span>
+            <span class="meta-value" id="drawer-health">--/100</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-section-title">Individual Engagement Stats</div>
+        <div class="stat-box-row">
+          <div class="stat-box">
+            <div class="stat-box-value" id="drawer-dau-mau">--%</div>
+            <div class="stat-box-label">DAU/MAU</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-value" id="drawer-duration">--m</div>
+            <div class="stat-box-label">Session</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-value" id="drawer-adoption">--%</div>
+            <div class="stat-box-label">Adoption</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Milestone Journey Progress -->
+      <div class="drawer-section">
+        <div class="drawer-section-title">Milestone Journey Timeline</div>
+        <div class="journey-timeline" id="drawer-timeline">
+          <!-- Populated dynamically:
+               - Signup (completed)
+               - Setup (completed)
+               - Integration (completed)
+               - Active Flow (pending)
+               - Go Live (pending)
+          -->
+        </div>
+      </div>
+
+      <!-- Communication details -->
+      <div class="drawer-section">
+        <div class="drawer-section-title">Communication Analytics</div>
+        <div class="profile-meta-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="meta-item">
+            <span class="meta-label">Email Open Rate</span>
+            <span class="meta-value" id="drawer-email-open">--%</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">In-App CTR</span>
+            <span class="meta-value" id="drawer-inapp-ctr">--%</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ticket list -->
+      <div class="drawer-section">
+        <div class="drawer-section-title">Support Activity</div>
+        <div class="profile-meta-grid" style="grid-template-columns: 1fr 1fr;">
+          <div class="meta-item">
+            <span class="meta-label">Active Support Tickets</span>
+            <span class="meta-value" id="drawer-active-tickets" style="color: var(--danger);">--</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Resolved Tickets</span>
+            <span class="meta-value" id="drawer-resolved-tickets" style="color: var(--success);">--</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dynamic Toast Notification Stack -->
+    <div class="toast-container" id="toast-container"></div>
+
+  </div>
+
+  <!-- Chart.js Library from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Core Logic Script -->
+  <script src="app.js"></script>
+</body>
+
+</html>
